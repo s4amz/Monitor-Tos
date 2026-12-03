@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ANOS Monitoring — Terms of Service</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #080a0f;
+      --bg-elevated: #0f131d;
+      --card: #131824;
+      --card-soft: #171d2b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f3f5f9;
+      --text-secondary: #a1abc0;
+      --text-muted: #707b91;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --accent-border: rgba(16, 185, 129, 0.28);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.11);
+      --danger-border: rgba(244, 63, 94, 0.28);
+      --info: #3b82f6;
+      --radius: 16px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(600px 260px at 50% -60px, rgba(16, 185, 129, 0.14), transparent 70%),
+        radial-gradient(500px 220px at 85% 0%, rgba(59, 130, 246, 0.1), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Sticky Top Header & Reading Progress */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 10, 15, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .progress-track {
+      height: 2.5px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #3b82f6);
+      transition: width 0.12s linear;
+    }
+
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(59, 130, 246, 0.22));
+      border: 1px solid var(--accent-border);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #6ee7b7;
+      flex-shrink: 0;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* Search */
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 64px 9px 36px;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-border);
+      background: #121724;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      border: none;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: inline-block;
+    }
+
+    /* Quick Nav Chips */
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 2px;
+    }
+
+    .chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover,
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #a7f3d0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 16px 0;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: linear-gradient(180deg, rgba(19, 24, 36, 0.96), rgba(15, 19, 29, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 12px;
+      scroll-margin-top: 138px;
+      transition: border-color 0.2s ease;
+    }
+
+    .section-card:target {
+      border-color: var(--accent-border);
+    }
+
+    .section-card.hidden {
+      display: none;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sec-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #93c5fd;
+      flex-shrink: 0;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .sec-lead {
+      margin: 0 0 12px;
+      font-size: 13.8px;
+      color: var(--text-secondary);
+    }
+
+    ul.terms-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    ul.terms-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 13.8px;
+      color: #d6dce8;
+    }
+
+    ul.terms-list li::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #64748b;
+    }
+
+    /* Fair Use Boxes */
+    .policy-box {
+      border-radius: 12px;
+      padding: 13px 13px;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .policy-box.permitted {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .policy-box.prohibited {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
+
+    .policy-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin: 0 0 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .policy-box.permitted .policy-label {
+      color: #6ee7b7;
+    }
+
+    .policy-box.prohibited .policy-label {
+      color: #fda4af;
+    }
+
+    .policy-box ul.terms-list li {
+      padding-left: 20px;
+      font-size: 13.4px;
+    }
+
+    .policy-box.permitted ul.terms-list li::before {
+      content: "✓";
+      width: auto;
+      height: auto;
+      top: 0;
+      left: 0;
+      background: none;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 12.5px;
+    }
+
+    .policy-box.prohibited ul.terms-list li::before {
+      content: "✕";
+      width: auto;
+      height: auto;
+      top: 0;
+      left: 0;
+      background: none;
+      color: var(--danger);
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .callout-note {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.035);
+      border-left: 3px solid var(--info);
+      font-size: 13.2px;
+      color: var(--text-secondary);
+    }
+
+    .callout-note p {
+      margin: 0;
+    }
+
+    .callout-note p + p {
+      margin-top: 6px;
+    }
+
+    .sec-paragraph {
+      margin: 0;
+      font-size: 13.8px;
+      color: #d6dce8;
+    }
+
+    /* Security Highlight in Section 8 */
+    .privacy-warn {
+      color: #fde68a;
+      font-weight: 500;
+    }
+
+    /* Footer Acknowledgement */
+    .ack-card {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), rgba(15, 19, 29, 0.95));
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      text-align: center;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    /* Sticky Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(8, 10, 15, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #03150e;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-top {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(12px);
+      background: #142620;
+      border: 1px solid var(--accent-border);
+      color: #a7f3d0;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    mark {
+      background: rgba(16, 185, 129, 0.28);
+      color: #ffffff;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="brand-mark">A</div>
+          <div>
+            <div class="brand-title">ANOS MONITORING</div>
+            <div class="brand-sub">Terms of Service</div>
+          </div>
+        </div>
+        <div class="status-pill"><span class="status-dot"></span>ACTIVE POLICY</div>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="Search terms (e.g. refund, slots, privacy, fair use)..."
+          autocomplete="off"
+        />
+        <button id="clearSearch" class="search-clear" type="button">Clear</button>
+      </div>
+
+      <nav class="chips" id="navChips" aria-label="Sections">
+        <a class="chip active" href="#sec-1">1. Subscription</a>
+        <a class="chip" href="#sec-2">2. Service</a>
+        <a class="chip" href="#sec-3">3. Fair Use</a>
+        <a class="chip" href="#sec-4">4. Responsibilities</a>
+        <a class="chip" href="#sec-5">5. Payments</a>
+        <a class="chip" href="#sec-6">6. Availability</a>
+        <a class="chip" href="#sec-7">7. Suspension</a>
+        <a class="chip" href="#sec-8">8. Privacy</a>
+        <a class="chip" href="#sec-9">9. Third-Party</a>
+        <a class="chip" href="#sec-10">10. Changes</a>
+        <a class="chip" href="#sec-11">11. Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-kicker">Official Service Agreement</div>
+      <h1>ANOS MONITORING — TERMS OF SERVICE</h1>
+      <p>By purchasing or using an ANOS Monitoring subscription, you agree to the following Terms.</p>
+    </section>
+
+    <div id="emptyState" class="empty-state">
+      No matching clauses found for "<span id="emptyQuery"></span>".
+    </div>
+
+    <div id="sectionsWrap">
+      <article class="section-card" id="sec-1">
+        <div class="sec-head">
+          <span class="sec-num">01</span>
+          <h2 class="sec-title">Subscription &amp; Activation</h2>
+        </div>
+        <ul class="terms-list">
+          <li>Your subscription starts after successful payment and activation.</li>
+          <li>Your plan includes the features, monitoring capacity, and validity period specified at purchase.</li>
+          <li>Subscription validity is calculated from the activation date.</li>
+          <li>Expired subscriptions require renewal to continue using premium features.</li>
+        </ul>
+      </article>
+
+      <article class="section-card" id="sec-2">
+        <div class="sec-head">
+          <span class="sec-num">02</span>
+          <h2 class="sec-title">Monitoring Service</h2>
+        </div>
+        <ul class="terms-list">
+          <li>ANOS monitors only the targets submitted through the bot.</li>
+          <li>Monitoring availability depends on Instagram and accessible platform data.</li>
+          <li>Notifications may occasionally be delayed due to technical issues or platform changes.</li>
+          <li>ANOS does not guarantee instant detection of every change or event.</li>
+        </ul>
+      </article>
+
+      <article class="section-card" id="sec-3">
+        <div class="sec-head">
+          <span class="sec-num">03</span>
+          <h2 class="sec-title">Fair Use Policy</h2>
+        </div>
+        <p class="sec-lead">
+          ANOS subscriptions are intended for normal and authorized monitoring within the limits of the purchased plan.
+        </p>
+
+        <div class="policy-box permitted">
+          <div class="policy-label">Permitted Usage</div>
+          <ul class="terms-list">
+            <li>Monitoring Instagram accounts, Reels, and verification status within plan limits.</li>
+            <li>Adding, removing, and managing monitoring targets.</li>
+            <li>Reusing available slots after removing existing targets.</li>
+            <li>Using multiple monitoring categories supported by the active subscription.</li>
+            <li>Receiving monitoring alerts and reports through the bot.</li>
+          </ul>
+        </div>
+
+        <div class="policy-box prohibited">
+          <div class="policy-label">Prohibited Usage</div>
+          <ul class="terms-list">
+            <li>Bypassing subscription limits or monitoring restrictions.</li>
+            <li>Using multiple accounts to avoid plan limitations.</li>
+            <li>Sending excessive or automated requests to overload the service.</li>
+            <li>Exploiting bugs, vulnerabilities, or system loopholes.</li>
+            <li>Sharing or reselling subscription access without authorization.</li>
+            <li>Attempting to disrupt the service or affect other users.</li>
+          </ul>
+        </div>
+
+        <div class="callout-note">
+          <p>Fair Use does not mean unlimited usage. All subscription limits and technical restrictions remain applicable.</p>
+          <p>ANOS may restrict or suspend access if misuse or abuse is detected.</p>
+        </div>
+      </article>
+
+      <article class="section-card" id="sec-4">
+        <div class="sec-head">
+          <span class="sec-num">04</span>
+          <h2 class="sec-title">User Responsibilities</h2>
+        </div>
+        <ul class="terms-list">
+          <li>Users must submit correct usernames and valid links.</li>
+          <li>Users must have appropriate authorization to monitor submitted targets.</li>
+          <li>Users must not use the service for harassment, unauthorized monitoring, or illegal activities.</li>
+          <li>Users are responsible for keeping their Telegram accounts secure.</li>
+        </ul>
+      </article>
+
+      <article class="section-card" id="sec-5">
+        <div class="sec-head">
+          <span class="sec-num">05</span>
+          <h2 class="sec-title">Payments &amp; Refunds</h2>
+        </div>
+        <ul class="terms-list">
+          <li>Review your selected plan and features before making payment.</li>
+          <li>Payments are non-refundable once subscription access has been activated, except where applicable law requires otherwise.</li>
+          <li>Incorrect submissions, unused slots, or failure to use the service do not automatically qualify for refunds.</li>
+          <li>Duplicate payments and verified billing errors may be reviewed by support.</li>
+        </ul>
+      </article>
+
+      <article class="section-card" id="sec-6">
+        <div class="sec-head">
+          <span class="sec-num">06</span>
+          <h2 class="sec-title">Service Availability</h2>
+        </div>
+        <ul class="terms-list">
+          <li>Temporary downtime, maintenance, server issues, or Instagram restrictions may affect service availability.</li>
+          <li>ANOS will make reasonable efforts to maintain service continuity.</li>
+          <li>Uninterrupted availability is not guaranteed.</li>
+          <li>Temporary interruptions do not automatically qualify for subscription extensions.</li>
+        </ul>
+      </article>
+
+      <article class="section-card" id="sec-7">
+        <div class="sec-head">
+          <span class="sec-num">07</span>
+          <h2 class="sec-title">Suspension &amp; Termination</h2>
+        </div>
+        <p class="sec-lead">ANOS reserves the right to restrict or terminate access in cases of:</p>
+        <ul class="terms-list">
+          <li>Violation of these Terms.</li>
+          <li>Subscription abuse or unauthorized sharing.</li>
+          <li>Attempts to bypass system restrictions.</li>
+          <li>Illegal activity or deliberate disruption of the service.</li>
+        </ul>
+      </article>
+
+      <article class="section-card" id="sec-8">
+        <div class="sec-head">
+          <span class="sec-num">08</span>
+          <h2 class="sec-title">Data &amp; Privacy</h2>
+        </div>
+        <ul class="terms-list">
+          <li>User information and monitoring data may be processed as necessary to operate the service.</li>
+          <li class="privacy-warn">Users should never submit Instagram passwords, OTPs, or sensitive login credentials.</li>
+          <li>Users are responsible for the information and targets submitted through their accounts.</li>
+        </ul>
+      </article>
+
+      <article class="section-card" id="sec-9">
+        <div class="sec-head">
+          <span class="sec-num">09</span>
+          <h2 class="sec-title">Third-Party Services</h2>
+        </div>
+        <ul class="terms-list">
+          <li>ANOS is an independent monitoring service and is not affiliated with, endorsed by, or officially connected to Instagram or Meta.</li>
+          <li>Changes to third-party platforms may affect monitoring functionality.</li>
+        </ul>
+      </article>
+
+      <article class="section-card" id="sec-10">
+        <div class="sec-head">
+          <span class="sec-num">10</span>
+          <h2 class="sec-title">Changes to Terms</h2>
+        </div>
+        <p class="sec-paragraph">
+          ANOS may update its features, pricing, and Terms of Service when necessary. Updated terms will be communicated where appropriate.
+        </p>
+      </article>
+
+      <article class="section-card" id="sec-11">
+        <div class="sec-head">
+          <span class="sec-num">11</span>
+          <h2 class="sec-title">Support</h2>
+        </div>
+        <p class="sec-paragraph">
+          For subscription, payment, or technical issues, contact the official ANOS administrator.
+        </p>
+      </article>
+    </div>
+
+    <div class="ack-card" id="ackCard">
+      By purchasing or using an ANOS Monitoring subscription, you acknowledge that you have read, understood, and agreed to these Terms of Service.
+    </div>
+  </main>
+
+  <div class="toast" id="toast">Terms acknowledged</div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button id="topBtn" class="btn-top" type="button">↑ Top</button>
+      <button id="closeBtn" class="btn-primary" type="button">I UNDERSTAND &amp; CLOSE</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+          if (typeof tg.setHeaderColor === "function") tg.setHeaderColor("#080a0f");
+          if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#080a0f");
+        } catch (_) {}
+      }
+
+      const progressFill = document.getElementById("progressFill");
+      const searchInput = document.getElementById("searchInput");
+      const clearSearch = document.getElementById("clearSearch");
+      const cards = Array.from(document.querySelectorAll(".section-card"));
+      const chips = Array.from(document.querySelectorAll(".chip"));
+      const emptyState = document.getElementById("emptyState");
+      const emptyQuery = document.getElementById("emptyQuery");
+      const closeBtn = document.getElementById("closeBtn");
+      const topBtn = document.getElementById("topBtn");
+      const toast = document.getElementById("toast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+
+      function updateProgressAndActiveChip() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+        progressFill.style.width = pct + "%";
+
+        let activeId = null;
+        const anchorY = window.scrollY + 180;
+        for (const card of cards) {
+          if (!card.classList.contains("hidden") && card.offsetTop <= anchorY) {
+            activeId = card.id;
+          }
+        }
+        if (activeId) {
+          chips.forEach((chip) => {
+            const matches = chip.getAttribute("href") === "#" + activeId;
+            chip.classList.toggle("active", matches);
+          });
+        }
+      }
+
+      function filterSections() {
+        const q = searchInput.value.trim().toLowerCase();
+        clearSearch.classList.toggle("visible", q.length > 0);
+        let visibleCount = 0;
+        for (const card of cards) {
+          const text = card.textContent.toLowerCase();
+          const show = !q || text.includes(q);
+          card.classList.toggle("hidden", !show);
+          if (show) visibleCount++;
+        }
+        emptyState.classList.toggle("visible", visibleCount === 0);
+        emptyQuery.textContent = searchInput.value.trim();
+        updateProgressAndActiveChip();
+      }
+
+      searchInput.addEventListener("input", filterSections);
+      clearSearch.addEventListener("click", () => {
+        searchInput.value = "";
+        filterSections();
+        searchInput.focus();
+      });
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", (e) => {
+          if (searchInput.value.trim()) {
+            searchInput.value = "";
+            filterSections();
+          }
+          chips.forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          chip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        });
+      });
+
+      topBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      closeBtn.addEventListener("click", () => {
+        if (tg && typeof tg.close === "function" && tg.initData !== undefined && tg.platform && tg.platform !== "unknown") {
+          try {
+            tg.close();
+            return;
+          } catch (_) {}
+        }
+        showToast("✓ Terms acknowledged");
+      });
+
+      window.addEventListener("scroll", updateProgressAndActiveChip, { passive: true });
+      updateProgressAndActiveChip();
+    })();
+  </script>
+</body>
+</html>
